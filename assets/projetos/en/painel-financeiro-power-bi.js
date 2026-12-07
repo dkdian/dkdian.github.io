@@ -38,7 +38,7 @@ registrarTraducao("painel-financeiro-power-bi", {
     "In the first check against bank statements, 54 of 55 account and month pairs matched with no difference. The remaining pair revealed a payroll that had not been recorded.",
     "The 12 charts the client already knew from the spreadsheet were rebuilt in the dashboard and checked one by one by query against the spreadsheet cells.",
     "Consultancy and client look at the same number. The dashboard uses the same base as the automatic monthly report, and a question about a value is answered by opening the entries behind it.",
-    "The model became a consultancy standard and has already been rolled out to a second client."
+    "The model has already been rolled out to a second client."
   ],
   "desafios": [
     {
