@@ -9,9 +9,14 @@ Gestores e profissionais de finanças, não programadores. Escreva em português
 ## Onde editar
 
 - Cada projeto tem um arquivo próprio em `assets/projetos/<slug>.js`. **Edite apenas o arquivo do projeto que você está documentando.** Outras sessões podem estar editando os outros ao mesmo tempo.
+- A versão em inglês de cada projeto fica em `assets/projetos/en/<slug>.js`, com os mesmos campos traduzidos (`registrarTraducao`). Campo que faltar ali aparece em português. Ao mudar o texto de um projeto, atualize também a versão em inglês.
 - A ordem dos projetos na página inicial fica em `assets/projetos/ordem.js`. Só mexa nele para incluir um projeto novo.
 - Imagens, GIFs e vídeos vão em `assets/img/`, com nome começando pelo slug, por exemplo `fluxo-caixa-teams-teams.gif`.
 - Não altere `index.html`, `projeto.html`, `assets/app.js` nem `assets/style.css` sem o dono pedir.
+
+## Idiomas
+
+O site tem um seletor PT | EN no cabeçalho. A escolha fica salva no navegador e também pode vir pela URL (`?lang=en`). Os textos fixos das páginas ficam em `TEXTOS` no início de `assets/app.js`. O currículo em inglês, se existir, fica em `assets/curriculo-en.pdf`.
 
 ## Identidade visual
 
