@@ -1,31 +1,196 @@
-// Monta a página inicial e as páginas de projeto.
-// O conteúdo de cada projeto fica em assets/projetos/<slug>.js e a ordem em assets/projetos/ordem.js.
+// Monta a página inicial e as páginas de projeto, em português ou inglês.
+// O conteúdo de cada projeto fica em assets/projetos/<slug>.js, a versão em inglês em
+// assets/projetos/en/<slug>.js e a ordem em assets/projetos/ordem.js.
 // Não é preciso editar este arquivo para mudar conteúdo.
 
 var PROJETOS_POR_SLUG = {};
+var TRADUCOES = {};
+var PROJETOS_CARREGADOS = [];
 function registrarProjeto(p) { PROJETOS_POR_SLUG[p.slug] = p; }
+function registrarTraducao(slug, t) { TRADUCOES[slug] = t; }
+
+// ------------------------------------------------------------------ idioma ---
+// Ordem: ?lang= na URL, escolha salva no navegador, idioma do navegador.
+function lerIdiomaSalvo() { try { return localStorage.getItem("idioma"); } catch (e) { return null; } }
+function salvarIdioma(l) { try { localStorage.setItem("idioma", l); } catch (e) {} }
+var IDIOMA = (function () {
+  var q = new URLSearchParams(location.search).get("lang");
+  if (q === "pt" || q === "en") { salvarIdioma(q); return q; }
+  var s = lerIdiomaSalvo();
+  if (s === "pt" || s === "en") return s;
+  return /^pt/i.test(navigator.language || "pt") ? "pt" : "en";
+})();
+
+var TEXTOS = {
+  pt: {
+    lang: "pt-BR",
+    tituloSite: "Dianlucca Belletti | Projetos de automação e BI",
+    descricao: "Projetos de automação financeira e painéis de BI, com o problema, a solução e o resultado de cada um.",
+    subtitulo: "Automação financeira e BI",
+    inicio: "Dianlucca Belletti, página inicial",
+    contato: "Contato",
+    curriculo: "Currículo",
+    tituloHero: "Dianlucca Belletti, projetos de automação financeira e BI",
+    resumoPortfolio: "Resumo do portfólio",
+    projetosTitulo: "Projetos",
+    conversar: "Vamos conversar?",
+    conversarTexto: "Posso mostrar como a rotina funciona e como adaptar a ideia para a sua área financeira.",
+    falarLinkedin: "Falar comigo no LinkedIn",
+    baixarCurriculo: "Baixar currículo (PDF)",
+    rodape: "Todos os números, nomes e telas deste site são fictícios ou foram alterados para preservar a confidencialidade dos clientes.",
+    idioma: "Idioma",
+    projeto: "projeto", projetos: "projetos",
+    emResumo: "Em resumo",
+    tipoSolucao: "tipo de solução", tiposSolucao: "tipos de solução",
+    ferramentasMin: "ferramentas",
+    ferramentasProjeto: "Ferramentas do projeto", ferramentasMaisUsadas: "Ferramentas mais usadas",
+    resultado: "Resultado",
+    verProjeto: "Ver projeto",
+    naoEncontrado: "Projeto não encontrado",
+    naoEncontradoTexto: 'O endereço pode estar incompleto. Volte para a <a href="./">lista de projetos</a>.',
+    cliente: "Cliente",
+    ferramentas: "Ferramentas",
+    oProblema: "O problema",
+    comoFunciona: "Como funciona",
+    antesEDepois: "Antes e depois",
+    indicador: "Indicador", antes: "Antes", depois: "Depois",
+    resultadoBloco: "Resultado",
+    desafios: "Desafios e decisões",
+    detalhesTecnicos: "Detalhes técnicos",
+    imagemAIncluir: "Imagem a incluir em assets/img",
+    notaPadrao: "Dados, nomes e telas fictícios. A estrutura e a lógica refletem o projeto real.",
+    anterior: "Anterior", proximo: "Próximo",
+    voceEsta: "Você está em",
+    outrosProjetos: "Outros projetos"
+  },
+  en: {
+    lang: "en",
+    tituloSite: "Dianlucca Belletti | Automation and BI projects",
+    descricao: "Finance automation projects and BI dashboards, with the problem, the solution and the result of each one.",
+    subtitulo: "Finance automation and BI",
+    inicio: "Dianlucca Belletti, home page",
+    contato: "Contact",
+    curriculo: "Resume",
+    tituloHero: "Dianlucca Belletti, finance automation and BI projects",
+    resumoPortfolio: "Portfolio summary",
+    projetosTitulo: "Projects",
+    conversar: "Let's talk",
+    conversarTexto: "I can walk you through how each routine works and how to adapt the idea to your finance team.",
+    falarLinkedin: "Message me on LinkedIn",
+    baixarCurriculo: "Download resume (PDF)",
+    rodape: "All numbers, names and screens on this site are fictional or have been changed to protect client confidentiality.",
+    idioma: "Language",
+    projeto: "project", projetos: "projects",
+    emResumo: "At a glance",
+    tipoSolucao: "type of solution", tiposSolucao: "types of solution",
+    ferramentasMin: "tools",
+    ferramentasProjeto: "Project tools", ferramentasMaisUsadas: "Most used tools",
+    resultado: "Result",
+    verProjeto: "View project",
+    naoEncontrado: "Project not found",
+    naoEncontradoTexto: 'The address may be incomplete. Go back to the <a href="./">project list</a>.',
+    cliente: "Client",
+    ferramentas: "Tools",
+    oProblema: "The problem",
+    comoFunciona: "How it works",
+    antesEDepois: "Before and after",
+    indicador: "Metric", antes: "Before", depois: "After",
+    resultadoBloco: "Results",
+    desafios: "Challenges and decisions",
+    detalhesTecnicos: "Technical details",
+    imagemAIncluir: "Image to be added in assets/img",
+    notaPadrao: "Fictional data, names and screens. The structure and logic reflect the real project.",
+    anterior: "Previous", proximo: "Next",
+    voceEsta: "You are here",
+    outrosProjetos: "Other projects"
+  }
+};
+function T(chave) { return TEXTOS[IDIOMA][chave]; }
+
+// Versão do projeto no idioma atual. Campos sem tradução ficam em português.
+// A área original é guardada para escolher o ícone e a cor.
+function noIdioma(p) {
+  var o = {}, k;
+  for (k in p) o[k] = p[k];
+  o.areaBase = p.area;
+  var t = IDIOMA === "en" ? TRADUCOES[p.slug] : null;
+  if (t) for (k in t) o[k] = t[k];
+  return o;
+}
+
+// Link para outra página do site, levando o idioma junto.
+function hrefProjeto(slug) {
+  return "projeto.html?p=" + encodeURIComponent(slug) + (IDIOMA === "en" ? "&lang=en" : "");
+}
+
+// Textos fixos do HTML: elementos com data-i18n (texto) e data-i18n-aria (aria-label).
+var CURRICULOS = { pt: null, en: null };
+function aplicarTextosFixos() {
+  document.documentElement.lang = T("lang");
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = T(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria"))); });
+  if (document.getElementById("lista")) {
+    document.title = T("tituloSite");
+    var d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute("content", T("descricao"));
+  }
+  document.querySelectorAll(".brand").forEach(function (a) { a.setAttribute("href", IDIOMA === "en" ? "./?lang=en" : "./"); });
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === IDIOMA ? "true" : "false");
+  });
+  // Currículo: em inglês usa assets/curriculo-en.pdf e, se ele não existir, o PDF em português.
+  var arquivo = IDIOMA === "en" && CURRICULOS.en ? CURRICULOS.en : CURRICULOS.pt;
+  document.querySelectorAll(".cv-link").forEach(function (a) {
+    a.hidden = !arquivo;
+    if (!arquivo) return;
+    a.setAttribute("href", arquivo);
+    a.setAttribute("download", arquivo === CURRICULOS.en ? "Resume-Dianlucca-Belletti.pdf" : "Curriculo-Dianlucca-Belletti.pdf");
+  });
+}
+
+function trocarIdioma(l) {
+  if (l === IDIOMA) return;
+  IDIOMA = l;
+  salvarIdioma(l);
+  var u = new URL(location.href);
+  if (l === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+  history.replaceState(null, "", u.pathname + u.search + u.hash);
+  aplicarTextosFixos();
+  render(PROJETOS_CARREGADOS);
+}
 
 (function () {
-  // Esconde os links de currículo enquanto assets/curriculo.pdf não existir.
-  fetch("assets/curriculo.pdf", { method: "HEAD" })
-    .then(function (r) { if (!r.ok) throw 0; })
-    .catch(function () {
-      document.querySelectorAll(".cv-link").forEach(function (a) { a.hidden = true; });
-    });
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { trocarIdioma(b.getAttribute("data-lang")); });
+  });
+  aplicarTextosFixos();
 
-  // Carrega o arquivo de cada projeto na ordem definida e depois desenha a página.
+  // Esconde os links de currículo enquanto assets/curriculo.pdf não existir.
+  function existe(arq) {
+    return fetch(arq, { method: "HEAD" }).then(function (r) { return r.ok ? arq : null; }).catch(function () { return null; });
+  }
+  Promise.all([existe("assets/curriculo.pdf"), existe("assets/curriculo-en.pdf")]).then(function (r) {
+    CURRICULOS.pt = r[0]; CURRICULOS.en = r[1];
+    aplicarTextosFixos();
+  });
+
+  // Carrega o arquivo de cada projeto e a versão em inglês, na ordem definida, e depois desenha a página.
   var slugs = window.ORDEM_PROJETOS || [];
-  var pendentes = slugs.length;
+  var pendentes = slugs.length * 2;
   if (!pendentes) return render([]);
+  function pronto() {
+    if (--pendentes === 0) {
+      PROJETOS_CARREGADOS = slugs.map(function (k) { return PROJETOS_POR_SLUG[k]; }).filter(Boolean);
+      render(PROJETOS_CARREGADOS);
+    }
+  }
   slugs.forEach(function (slug) {
-    var s = document.createElement("script");
-    s.src = "assets/projetos/" + encodeURIComponent(slug) + ".js";
-    s.onload = s.onerror = function () {
-      if (--pendentes === 0) {
-        render(slugs.map(function (k) { return PROJETOS_POR_SLUG[k]; }).filter(Boolean));
-      }
-    };
-    document.body.appendChild(s);
+    ["assets/projetos/", "assets/projetos/en/"].forEach(function (pasta) {
+      var s = document.createElement("script");
+      s.src = pasta + encodeURIComponent(slug) + ".js";
+      s.onload = s.onerror = pronto;
+      document.body.appendChild(s);
+    });
   });
 })();
 
@@ -70,7 +235,8 @@ function colunas(n) {
   return n % 3 === 0 ? 3 : 4;
 }
 
-function render(PROJETOS) {
+function render(ORIGINAIS) {
+  var PROJETOS = (ORIGINAIS || []).map(noIdioma);
   function statusTag(p) {
     return p.status ? '<span class="status">' + fmt(p.status) + "</span>" : "";
   }
@@ -79,22 +245,22 @@ function render(PROJETOS) {
   var listaEl = document.getElementById("lista");
   if (listaEl) {
     listaEl.innerHTML = PROJETOS.map(function (p) {
-      var t = tipoArea(p.area);
+      var t = tipoArea(p.areaBase);
       var ferr = (p.ferramentas || []).slice(0, 4).map(function (f) { return "<li>" + fmt(f) + "</li>"; }).join("");
       return (
         '<article class="card">' +
           '<div class="card-top"><span class="ico ' + t.cls + '">' + svg(t.icone) + "</span>" +
             '<span class="chip">' + fmt(p.area) + "</span>" + statusTag(p) + "</div>" +
-          '<h3><a href="projeto.html?p=' + encodeURIComponent(p.slug) + '">' + fmt(p.titulo) + "</a></h3>" +
+          '<h3><a href="' + hrefProjeto(p.slug) + '">' + fmt(p.titulo) + "</a></h3>" +
           '<p class="sum">' + fmt(p.resumo) + "</p>" +
-          '<div class="gain"><span>Resultado</span><strong>' + fmt(p.resultadoCurto) + "</strong></div>" +
+          '<div class="gain"><span>' + T("resultado") + '</span><strong>' + fmt(p.resultadoCurto) + "</strong></div>" +
           '<div class="card-foot"><ul class="mini-tools">' + ferr + "</ul>" +
-            '<span class="card-cta">Ver projeto ' + svg("seta") + "</span></div>" +
+            '<span class="card-cta">' + T("verProjeto") + ' ' + svg("seta") + "</span></div>" +
         "</article>"
       );
     }).join("");
     var n = PROJETOS.length;
-    document.getElementById("contagem").textContent = n + (n === 1 ? " projeto" : " projetos");
+    document.getElementById("contagem").textContent = n + " " + (n === 1 ? T("projeto") : T("projetos"));
 
 
     // Painel de resumo, calculado a partir dos próprios projetos
@@ -107,13 +273,13 @@ function render(PROJETOS) {
       });
       var nomes = Object.keys(uso).sort(function (a, b) { return uso[b] - uso[a] || a.localeCompare(b); });
       painel.innerHTML =
-        '<div class="panel-left"><p class="panel-title">Em resumo</p>' +
+        '<div class="panel-left"><p class="panel-title">' + T("emResumo") + '</p>' +
         '<div class="stats">' +
-          '<div class="stat"><strong>' + n + "</strong><span>" + (n === 1 ? "projeto" : "projetos") + "</span></div>" +
-          '<div class="stat"><strong>' + Object.keys(areas).length + "</strong><span>" + (Object.keys(areas).length === 1 ? "tipo de solução" : "tipos de solução") + "</span></div>" +
-          '<div class="stat"><strong>' + nomes.length + "</strong><span>ferramentas</span></div>" +
+          '<div class="stat"><strong>' + n + "</strong><span>" + (n === 1 ? T("projeto") : T("projetos")) + "</span></div>" +
+          '<div class="stat"><strong>' + Object.keys(areas).length + "</strong><span>" + (Object.keys(areas).length === 1 ? T("tipoSolucao") : T("tiposSolucao")) + "</span></div>" +
+          '<div class="stat"><strong>' + nomes.length + "</strong><span>" + T("ferramentasMin") + "</span></div>" +
         "</div></div>" +
-        '<div class="panel-right"><p class="panel-title">' + (n === 1 ? "Ferramentas do projeto" : "Ferramentas mais usadas") + "</p>" +
+        '<div class="panel-right"><p class="panel-title">' + (n === 1 ? T("ferramentasProjeto") : T("ferramentasMaisUsadas")) + "</p>" +
         '<div class="panel-tools">' + nomes.slice(0, 12).map(function (f) { return "<span>" + fmt(f) + "</span>"; }).join("") + "</div></div>";
     }
   }
@@ -127,19 +293,19 @@ function render(PROJETOS) {
 
   if (idx < 0) {
     alvo.innerHTML =
-      '<section class="p-head"><h1>Projeto não encontrado</h1>' +
-      '<p class="lead">O endereço pode estar incompleto. Volte para a <a href="./">lista de projetos</a>.</p></section>';
+      '<section class="p-head"><h1>' + T("naoEncontrado") + '</h1>' +
+      '<p class="lead">' + T("naoEncontradoTexto") + '</p></section>';
     return;
   }
 
   var p = PROJETOS[idx];
   document.title = p.titulo + " | Dianlucca Belletti";
-  var tipo = tipoArea(p.area);
+  var tipo = tipoArea(p.areaBase);
 
   var linhas = (p.antesDepois || []).map(function (r) {
     return (
-      "<tr><td>" + fmt(r[0]) + '</td><td class="antes">' + fmt(r[1]) +
-      '</td><td class="depois">' + fmt(r[2]) + "</td></tr>"
+      "<tr><td>" + fmt(r[0]) + '</td><td class="antes" data-rotulo="' + T("antes") + '">' + fmt(r[1]) +
+      '</td><td class="depois" data-rotulo="' + T("depois") + '">' + fmt(r[2]) + "</td></tr>"
     );
   }).join("");
 
@@ -148,7 +314,7 @@ function render(PROJETOS) {
     if (!m.arquivo) {
       corpo =
         '<div class="shot"><div class="placeholder"><div><strong>' + fmt(m.legenda) + "</strong>" +
-        "Imagem a incluir em assets/img</div></div></div>";
+        T("imagemAIncluir") + "</div></div></div>";
     } else if (/\.(mp4|webm)$/i.test(m.arquivo)) {
       corpo = '<div class="shot"><video src="assets/img/' + encodeURI(m.arquivo) + '"' +
         (m.poster ? ' poster="assets/img/' + encodeURI(m.poster) + '"' : "") +
@@ -167,7 +333,7 @@ function render(PROJETOS) {
   var prox = PROJETOS[idx + 1];
   function link(q, rotulo) {
     return q
-      ? '<a href="projeto.html?p=' + encodeURIComponent(q.slug) + '"><span>' + rotulo + "</span>" + fmt(q.titulo) + "</a>"
+      ? '<a href="' + hrefProjeto(q.slug) + '"><span>' + rotulo + "</span>" + fmt(q.titulo) + "</a>"
       : "";
   }
 
@@ -182,7 +348,7 @@ function render(PROJETOS) {
   var ferr = (p.ferramentas || []).slice(0, 5).map(function (f) { return "<li>" + fmt(f) + "</li>"; }).join("");
 
   alvo.innerHTML =
-    '<nav class="crumbs" aria-label="Você está em"><a href="./">Projetos</a><span aria-hidden="true">›</span><span>' + fmt(p.titulo) + "</span></nav>" +
+    '<nav class="crumbs" aria-label="' + T("voceEsta") + '"><a href="' + (IDIOMA === "en" ? "./?lang=en" : "./") + '">' + T("projetosTitulo") + '</a><span aria-hidden="true">›</span><span>' + fmt(p.titulo) + "</span></nav>" +
 
     '<section class="p-head">' +
       '<div class="p-tags"><span class="ico ' + tipo.cls + '">' + svg(tipo.icone) + "</span>" +
@@ -190,28 +356,28 @@ function render(PROJETOS) {
       "<h1>" + fmt(p.titulo) + "</h1>" +
       '<p class="lead">' + fmt(p.resumo) + "</p>" +
       '<div class="kpis">' +
-        '<div class="kpi hot"><span>Resultado</span><strong>' + fmt(p.resultadoCurto) + "</strong></div>" +
-        '<div class="kpi"><span>Cliente</span><strong>' + fmt(p.cliente) + "</strong></div>" +
-        '<div class="kpi"><span>Ferramentas</span><ul class="mini-tools">' + ferr + "</ul></div>" +
+        '<div class="kpi hot"><span>' + T("resultado") + '</span><strong>' + fmt(p.resultadoCurto) + "</strong></div>" +
+        '<div class="kpi"><span>' + T("cliente") + '</span><strong>' + fmt(p.cliente) + "</strong></div>" +
+        '<div class="kpi"><span>' + T("ferramentas") + '</span><ul class="mini-tools">' + ferr + "</ul></div>" +
       "</div>" +
       (links ? '<div class="p-links">' + links + "</div>" : "") +
     "</section>" +
 
-    bloco("O problema", p.problema ? '<div class="prose"><p>' + fmt(p.problema) + "</p></div>" : "") +
-    bloco("Como funciona", p.passos ? '<ol class="steps' + (colunas(p.passos.length) === p.passos.length ? " ln" : "") + '" style="--cols:' + colunas(p.passos.length) + '">' + lista(p.passos, "li") + "</ol>" : "") +
-    bloco("Antes e depois",
+    bloco(T("oProblema"), p.problema ? '<div class="prose"><p>' + fmt(p.problema) + "</p></div>" : "") +
+    bloco(T("comoFunciona"), p.passos ? '<ol class="steps' + (colunas(p.passos.length) === p.passos.length ? " ln" : "") + '" style="--cols:' + colunas(p.passos.length) + '">' + lista(p.passos, "li") + "</ol>" : "") +
+    bloco(T("antesEDepois"),
       (linhas
-        ? '<table class="compare"><thead><tr><th scope="col">Indicador</th><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead><tbody>' + linhas + "</tbody></table>"
+        ? '<table class="compare"><thead><tr><th scope="col">' + T("indicador") + '</th><th scope="col">' + T("antes") + '</th><th scope="col">' + T("depois") + '</th></tr></thead><tbody>' + linhas + "</tbody></table>"
         : "") +
       (midia ? '<div class="media">' + midia + "</div>" : "")) +
-    bloco("Resultado", p.resultados ? '<ul class="wins">' + lista(p.resultados, "li") + "</ul>" : "") +
-    bloco("Desafios e decisões", desafios ? '<div class="challenges">' + desafios + "</div>" : "") +
-    bloco("Ferramentas", p.ferramentas ? '<ul class="tools">' + lista(p.ferramentas, "li") + "</ul>" : "") +
+    bloco(T("resultadoBloco"), p.resultados ? '<ul class="wins">' + lista(p.resultados, "li") + "</ul>" : "") +
+    bloco(T("desafios"), desafios ? '<div class="challenges">' + desafios + "</div>" : "") +
+    bloco(T("ferramentas"), p.ferramentas ? '<ul class="tools">' + lista(p.ferramentas, "li") + "</ul>" : "") +
     (p.tecnico
-      ? '<section class="block"><details class="tech"><summary>Detalhes técnicos</summary><p>' + fmt(p.tecnico) + "</p></details></section>"
+      ? '<section class="block"><details class="tech"><summary>' + T("detalhesTecnicos") + '</summary><p>' + fmt(p.tecnico) + "</p></details></section>"
       : "") +
     '<section class="block"><p class="note">' +
-      fmt(p.nota || "Dados, nomes e telas fictícios. A estrutura e a lógica refletem o projeto real.") +
+      fmt(p.nota || T("notaPadrao")) +
     "</p></section>" +
-    (ant || prox ? '<nav class="pager" aria-label="Outros projetos">' + link(ant, "Anterior") + link(prox, "Próximo") + "</nav>" : "");
+    (ant || prox ? '<nav class="pager" aria-label="' + T("outrosProjetos") + '">' + link(ant, T("anterior")) + link(prox, T("proximo")) + "</nav>" : "");
 }
