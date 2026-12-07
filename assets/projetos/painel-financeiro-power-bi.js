@@ -68,7 +68,7 @@ registrarProjeto({
     "Na primeira conferência contra os extratos, 54 de 55 pares de conta e mês fecharam sem diferença. O par restante revelou uma folha de pagamento que não tinha sido lançada.",
     "Os 12 gráficos que o cliente já conhecia da planilha foram refeitos no painel e conferidos um a um por consulta contra as células da planilha.",
     "Consultoria e cliente olham para o mesmo número: o painel é a mesma base de onde sai o relatório mensal automático, e uma pergunta sobre um valor se responde abrindo os lançamentos que o formam.",
-    "O modelo virou um padrão da consultoria e já foi replicado para um segundo cliente."
+    "O modelo já foi replicado para um segundo cliente."
   ],
   "desafios": [
     {
