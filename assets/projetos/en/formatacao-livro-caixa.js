@@ -6,6 +6,16 @@ registrarTraducao("formatacao-livro-caixa", {
   "cliente": "a distributor",
   "resumo": "The five cash book reports the ERP exports, one per account, become a single table that is already classified. The month-end close starts with the entries read, checked and ready to paste into the control spreadsheet.",
   "resultadoCurto": "4.5 h down to 20 min at most",
+  "capa": {
+    "imagem": "formatacao-livro-caixa-capa-resumo-en.png",
+    "titulo": "ERP cash book ready for the spreadsheet",
+    "antes": "4.5 h",
+    "depois": "20 min",
+    "legenda": "per month-end close, now 10 to 20 minutes",
+    "problema": "Five ERP reports cleaned up by hand every month, in text that isn't a table",
+    "solucao": "Power Query reads the raw reports and classifies each entry with a mapping table",
+    "resultado": "About 3,000 entries a month, with balances matching to the cent"
+  },
   "links": [
     { "rotulo": "See the code on GitHub", "url": "https://github.com/dkdian/formatacao-livro-caixa-demo" }
   ],

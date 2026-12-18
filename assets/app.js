@@ -46,6 +46,8 @@ var TEXTOS = {
     ferramentasProjeto: "Ferramentas do projeto", ferramentasMaisUsadas: "Ferramentas mais usadas",
     resultado: "Resultado",
     verProjeto: "Ver projeto",
+    verDetalhes: "Ver detalhes",
+    capaAlt: "Resumo do projeto",
     naoEncontrado: "Projeto não encontrado",
     naoEncontradoTexto: 'O endereço pode estar incompleto. Volte para a <a href="./">lista de projetos</a>.',
     cliente: "Cliente",
@@ -87,6 +89,8 @@ var TEXTOS = {
     ferramentasProjeto: "Project tools", ferramentasMaisUsadas: "Most used tools",
     resultado: "Result",
     verProjeto: "View project",
+    verDetalhes: "See details",
+    capaAlt: "Project summary",
     naoEncontrado: "Project not found",
     naoEncontradoTexto: 'The address may be incomplete. Go back to the <a href="./">project list</a>.',
     cliente: "Client",
@@ -229,6 +233,19 @@ function tipoArea(area) {
   return { icone: "documento", cls: "" };
 }
 
+// Imagem de capa: problema, solução e resultado. O texto alternativo repete o que está na imagem.
+function textoCapa(c) {
+  var R = IDIOMA === "en"
+    ? { problema: "Problem", solucao: "Solution", resultado: "Result", antes: "before", depois: "after" }
+    : { problema: "Problema", solucao: "Solução", resultado: "Resultado", antes: "antes", depois: "depois" };
+  return T("capaAlt") + ". " + c.antes + " " + R.antes + ", " + c.depois + " " + R.depois + ", " + c.legenda + ". " +
+    R.problema + ": " + c.problema + ". " + R.solucao + ": " + c.solucao + ". " + R.resultado + ": " + c.resultado + ".";
+}
+function imgCapa(p, carregar) {
+  return '<img class="capa" src="assets/img/' + encodeURI(p.capa.imagem) + '" width="1600" height="900" alt="' +
+    fmt(textoCapa(p.capa)) + '"' + (carregar ? "" : ' loading="lazy"') + ">";
+}
+
 // Quantas colunas usar nos passos para não sobrar um passo sozinho na última linha.
 function colunas(n) {
   if (n <= 5) return Math.max(n, 1);
@@ -244,7 +261,17 @@ function render(ORIGINAIS) {
   // ---------------------------------------------------------- página inicial ---
   var listaEl = document.getElementById("lista");
   if (listaEl) {
-    listaEl.innerHTML = PROJETOS.map(function (p) {
+    listaEl.classList.toggle("com-capa", PROJETOS.some(function (p) { return p.capa; }));
+    listaEl.innerHTML = PROJETOS.map(function (p, i) {
+      if (p.capa) {
+        return (
+          '<article class="card card-capa">' +
+            imgCapa(p, i < 2) +
+            '<div class="card-capa-foot"><h3><a href="' + hrefProjeto(p.slug) + '">' + fmt(p.titulo) + "</a></h3>" + statusTag(p) +
+              '<span class="card-cta">' + T("verDetalhes") + " " + svg("seta") + "</span></div>" +
+          "</article>"
+        );
+      }
       var t = tipoArea(p.areaBase);
       var ferr = (p.ferramentas || []).slice(0, 4).map(function (f) { return "<li>" + fmt(f) + "</li>"; }).join("");
       return (
@@ -354,6 +381,7 @@ function render(ORIGINAIS) {
       '<div class="p-tags"><span class="ico ' + tipo.cls + '">' + svg(tipo.icone) + "</span>" +
         '<span class="chip">' + fmt(p.area) + "</span>" + statusTag(p) + "</div>" +
       "<h1>" + fmt(p.titulo) + "</h1>" +
+      (p.capa ? '<figure class="p-capa">' + imgCapa(p, true) + "</figure>" : "") +
       '<p class="lead">' + fmt(p.resumo) + "</p>" +
       '<div class="kpis">' +
         '<div class="kpi hot"><span>' + T("resultado") + '</span><strong>' + fmt(p.resultadoCurto) + "</strong></div>" +

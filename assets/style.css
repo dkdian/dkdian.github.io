@@ -269,6 +269,18 @@ mark.preencher { background: var(--fill); color: var(--fill-ink); padding: 0 4px
 .compare td.antes { color: var(--neg); background: color-mix(in srgb, var(--neg-soft) 55%, transparent); }
 .compare td.depois { color: var(--accent-text); font-weight: 700; background: color-mix(in srgb, var(--accent-soft) 60%, transparent); }
 
+/* Cartão com imagem de capa: a imagem conta o problema, a solução e o resultado; o detalhe fica a um clique */
+.cards.com-capa { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.card.card-capa { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; }
+.card-capa .capa { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line); }
+.card-capa-foot { display: flex; align-items: center; gap: 16px; padding: 18px 22px; flex: 1; }
+.card-capa-foot h3 { flex: 1; font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
+.card-capa-foot .card-cta { flex: none; }
+.p-capa { margin: 0 0 28px; }
+.p-capa .capa { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-hover); }
+@media (max-width: 900px) { .cards.com-capa { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .card-capa-foot { flex-direction: column; align-items: flex-start; gap: 8px; } }
+
 /* Mídia */
 .media { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 28px; }
 .media figure { margin: 0; }

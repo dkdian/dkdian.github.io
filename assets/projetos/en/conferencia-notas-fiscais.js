@@ -6,6 +6,16 @@ registrarTraducao("conferencia-notas-fiscais", {
   "cliente": "a forestry company",
   "resumo": "Every Tuesday at 10 a.m. the bot downloads the reports from Drive, creates the week's tab and asks the manager to validate it. Then three buttons check the invoices in the ERP, post the payments and generate the import file.",
   "resultadoCurto": "6 h a week down to 45 min",
+  "capa": {
+    "imagem": "conferencia-notas-fiscais-capa-resumo-en.png",
+    "titulo": "Invoice matching and payment posting in the ERP",
+    "antes": "6 h",
+    "depois": "45 min",
+    "legenda": "a week, more than 85% less time",
+    "problema": "Invoices checked one by one in the ERP, with risk of duplicate entries",
+    "solucao": "A scheduled bot preps the week, checks each invoice and posts payments after a preview",
+    "resultado": "37 payments posted without a single error in the first week"
+  },
   "links": [
     { "rotulo": "See the code on GitHub", "url": "https://github.com/dkdian/conferencia-nf-demo" }
   ],

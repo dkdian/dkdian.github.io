@@ -6,6 +6,16 @@ registrarTraducao("painel-financeiro-power-bi", {
   "cliente": "a contract catering company",
   "resumo": "The financial control spreadsheet, once one tab per month, became a single database feeding a Power BI dashboard. The client explores revenue, profit, income statement and cash flow by period, kitchen and customer, without waiting for the monthly report.",
   "resultadoCurto": "Monthly numbers, live, for the client",
+  "capa": {
+    "imagem": "painel-financeiro-power-bi-capa-resumo-en.png",
+    "titulo": "Power BI financial dashboard for the client",
+    "antes": "Monthly",
+    "depois": "Live",
+    "legenda": "value added to the product, model already taken to a 2nd client",
+    "problema": "One tab per month, unchecked balances and numbers seen only in the monthly report",
+    "solucao": "One yearly base feeding an 8-tab dashboard with P&L, cash flow and filters",
+    "resultado": "54 of 55 account and month balances matched the bank statements on the first check"
+  },
   "links": [
     { "rotulo": "See the code on GitHub", "url": "https://github.com/dkdian/painel-financeiro-power-bi-demo" }
   ],

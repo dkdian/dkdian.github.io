@@ -9,6 +9,16 @@ registrarProjeto({
   "cliente": "uma distribuidora",
   "resumo": "Os cinco relatórios de livro caixa que o sistema exporta, um por conta, viram uma única tabela já classificada. O fechamento do mês começa com os lançamentos lidos, conferidos e prontos para colar na planilha de controle.",
   "resultadoCurto": "4,5 h viraram até 20 min",
+  "capa": {
+    "imagem": "formatacao-livro-caixa-capa-resumo-pt.png",
+    "titulo": "Livro caixa do ERP pronto para a planilha",
+    "antes": "4,5 h",
+    "depois": "20 min",
+    "legenda": "por fechamento do mês, hoje entre 10 e 20 minutos",
+    "problema": "Cinco relatórios do ERP organizados à mão todo mês, em texto que não é tabela",
+    "solucao": "O Power Query lê os relatórios crus e classifica cada lançamento pelo de-para",
+    "resultado": "Cerca de 3 mil lançamentos por mês, com saldos batendo centavo a centavo"
+  },
   "links": [
     {
       "rotulo": "Ver o código no GitHub",

@@ -9,6 +9,16 @@ registrarProjeto({
   "cliente": "uma empresa do setor florestal",
   "resumo": "Toda terça às 10h o robô baixa os relatórios do Drive, cria a aba da semana e avisa o gestor para validar. Depois, três botões conferem as notas no ERP, dão baixa nos pagamentos e geram o arquivo de importação.",
   "resultadoCurto": "6 h por semana viraram 45 min",
+  "capa": {
+    "imagem": "conferencia-notas-fiscais-capa-resumo-pt.png",
+    "titulo": "Conferência de notas fiscais e baixa no ERP",
+    "antes": "6 h",
+    "depois": "45 min",
+    "legenda": "por semana, mais de 85% menos tempo",
+    "problema": "Notas conferidas uma a uma no ERP, com risco de lançamento duplicado",
+    "solucao": "Robô agendado prepara a semana, confere as notas e dá baixa com prévia e confirmação",
+    "resultado": "37 pagamentos baixados sem nenhum erro na primeira semana"
+  },
   "links": [
     {
       "rotulo": "Ver o código no GitHub",

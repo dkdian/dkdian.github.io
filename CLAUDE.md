@@ -35,6 +35,7 @@ Todos são texto em português. Campos opcionais que ficarem vazios simplesmente
 | `status` | não | Use só para "Em construção" |
 | `resumo` | sim | Uma ou duas frases sobre o que acontece hoje graças ao projeto |
 | `resultadoCurto` | sim | O principal ganho em até 6 palavras, aparece na lista inicial |
+| `capa` | não | Imagem de capa que abre o projeto na lista e na página: `{ "imagem", "titulo", "antes", "depois", "legenda", "problema", "solucao", "resultado" }`, poucas palavras em cada. O número vai em `antes` e `depois` (por exemplo "6 h" e "45 min"). A versão em inglês tem a própria `capa`, com `imagem` terminando em `-en.png`. Depois de mudar o texto, rode `python ferramentas/gerar_capas.py` para refazer as imagens em `assets/img/<slug>-capa-resumo-pt.png` e `-en.png` |
 | `problema` | sim | Como era a rotina antes e por que era um problema. 3 a 5 frases |
 | `passos` | sim | Lista de 3 a 6 etapas do fluxo, cada uma com até 12 palavras |
 | `antesDepois` | sim | Lista de linhas `["Indicador", "Antes", "Depois"]`, de 3 a 6 linhas |

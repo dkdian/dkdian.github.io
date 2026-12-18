@@ -6,6 +6,16 @@ registrarTraducao("relatorio-financeiro-automatico", {
   "cliente": "a contract catering company",
   "resumo": "One click in the control spreadsheet picks the month, refreshes Power BI and delivers the financial report in Word, with charts, income statement, cash flow statement and text already filled in. Time once spent checking numbers now goes entirely to technical analysis, and the report reaches the client sooner.",
   "resultadoCurto": "12 h of assembly down to 5 min",
+  "capa": {
+    "imagem": "relatorio-financeiro-automatico-capa-resumo-en.png",
+    "titulo": "Monthly financial report generated from Power BI",
+    "antes": "12 h",
+    "depois": "5 min",
+    "legenda": "per monthly report, with one click",
+    "problema": "Report built by hand in Word, two days a month, with small errors slipping through",
+    "solucao": "One button pulls the Power BI numbers and builds the Word report with charts, P&L and cash flow",
+    "resultado": "111 items checked against the dashboard, with zero differences"
+  },
   "links": [
     { "rotulo": "See the code on GitHub", "url": "https://github.com/dkdian/relatorio-financeiro-automatico-demo" }
   ],

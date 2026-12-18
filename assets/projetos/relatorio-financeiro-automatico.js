@@ -9,6 +9,16 @@ registrarProjeto({
   "cliente": "uma empresa de alimentação coletiva",
   "resumo": "Um clique na planilha de controle escolhe o mês, atualiza o Power BI e entrega o relatório financeiro em Word, com gráficos, DRE, DFC e textos já preenchidos. O tempo que ia para conferir números agora vai inteiro para a análise técnica, e o relatório chega mais cedo ao cliente.",
   "resultadoCurto": "12 h de montagem viraram 5 min",
+  "capa": {
+    "imagem": "relatorio-financeiro-automatico-capa-resumo-pt.png",
+    "titulo": "Relatório financeiro mensal gerado do Power BI",
+    "antes": "12 h",
+    "depois": "5 min",
+    "legenda": "por relatório mensal, com um clique",
+    "problema": "Relatório montado à mão no Word, dois dias por mês, com erros pequenos passando",
+    "solucao": "Um botão lê os números do Power BI e gera o Word com gráficos, DRE e DFC",
+    "resultado": "111 itens conferidos contra o painel, sem nenhuma diferença"
+  },
   "links": [
     {
       "rotulo": "Ver o código no GitHub",

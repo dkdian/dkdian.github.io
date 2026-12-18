@@ -9,6 +9,16 @@ registrarProjeto({
   "cliente": "uma empresa de alimentação coletiva",
   "resumo": "A planilha de controle financeiro, antes uma aba por mês, virou uma base única que alimenta um painel em Power BI. O cliente navega pela receita, pelo resultado, pela DRE e pelo fluxo de caixa por período, cozinha e cliente, sem esperar o relatório do mês.",
   "resultadoCurto": "Números do mês, ao vivo, para o cliente",
+  "capa": {
+    "imagem": "painel-financeiro-power-bi-capa-resumo-pt.png",
+    "titulo": "Painel financeiro em Power BI para o cliente",
+    "antes": "Mensal",
+    "depois": "Ao vivo",
+    "legenda": "valor agregado ao produto, modelo já levado a um 2º cliente",
+    "problema": "Uma aba por mês, saldos sem conferência e números só no relatório mensal",
+    "solucao": "Base única por ano alimentando um painel de 8 abas com DRE, DFC e filtros",
+    "resultado": "54 de 55 saldos por conta e mês fecharam com os extratos na 1ª conferência"
+  },
   "links": [
     {
       "rotulo": "Ver o código no GitHub",
